@@ -3,7 +3,7 @@ from flask import Flask, Response
 
 app = Flask(__name__)
 
-SOURCE_URL="https://itv.az"
+SOURCE_URL = "https://stream." + "itv.az/rtmp:/radio/playlist.m3u8"
 
 @app.route('/stream')
 def stream():
