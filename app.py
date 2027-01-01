@@ -44,3 +44,10 @@ def index():
     <a href="/playlist.m3u"><button style="padding:12px 20px; font-size:16px;">Скачать плейлист для RadioDroid</button></a>
     '''
 
+@app.route('/playlist.m3u')
+def playlist():
+    lines = ["#EXTM3U", "#EXTINF:-1,Ictimai Radio 90 FM (32 kbps)", f"{request.host_url}stream"]
+    return Response("\n".join(lines), mimetype='audio/x-mpegurl', headers={"Content-Disposition": "attachment; filename=az-radio.m3u"})
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port
