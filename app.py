@@ -3,9 +3,7 @@ from flask import Flask, Response
 
 app = Flask(__name__)
 
-SOURCE_URL = "https://audiostr.atv." + "az/
-SOURCE_URL = "https://audiostr.atv." + "az/
-@app.route('/stream')
+SOURCE_URL = "https://icecast.livetv." + "az/
 def stream():
     cmd = [
         'ffmpeg',
