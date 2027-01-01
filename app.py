@@ -3,8 +3,8 @@ from flask import Flask, Response
 
 app = Flask(__name__)
 
-SOURCE_URL = "https://106-3fm.az"
-
+SOURCE_URL = "https://audiostr.atv." + "az/
+SOURCE_URL = "https://audiostr.atv." + "az/
 @app.route('/stream')
 def stream():
     cmd = [
