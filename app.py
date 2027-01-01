@@ -42,6 +42,9 @@ def index():
     <h3>Az-Radio (32 kbps)</h3>
     <audio controls autoplay src="/stream"></audio>
     '''
-
+@app.route('/playlist.m3u')
+def playlist():
+    m3u = f"#EXTM3U\n#EXTINF:-1,Ictimai Radio 90 FM (32 kbps)\n{request.host_url}stream"
+    return Response(m3u, mimetype='
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=10000)
