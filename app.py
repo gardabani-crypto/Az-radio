@@ -4,7 +4,7 @@ from flask import Flask, Response
 app = Flask(__name__)
 
 SOURCE_URL = "https://icecast.livetv." + "az/
-def stream():@app.route('/stream')
+
     cmd = [
         'ffmpeg',
         '-i', SOURCE_URL,
