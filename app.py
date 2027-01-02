@@ -76,14 +76,14 @@ def stream(channel_id="itv"):
             "icy-name": channel["name"]
         }
     )
-    @app.route('/playlist.m3u')
+@app.route('/playlist.m3u')
 def playlist():
     host = request.host_url.rstrip('/').replace('http://', 'https://')
     lines = ["#EXTM3U"]
     for cid, ch in CHANNELS.items():
         lines.append(f"#EXTINF:-1,{ch['name']} (24k)")
         lines.append(f"{host}/stream/{cid}.mp3")
-    return Response("\n".join
+    return Response("\n".join 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
