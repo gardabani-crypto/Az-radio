@@ -4,11 +4,11 @@ from flask import Flask, Response, request
 
 app = Flask(__name__)
 
-# Список азербайджанских радиостанций (можете добавлять свои)
+# Список азербайджанских радиостанций
 CHANNELS = {
     "itv": {
         "name": "ITV Radio (32 kbps)",
-        "url": "https://itv.az"  # Проверьте, что здесь ваша рабочая ссылка из 6-й строки
+        "url": "https://itv.az"
     }
 }
 
@@ -66,7 +66,6 @@ def stream(channel_id="itv"):
 
     return Response(generate(), headers=headers, direct_passthrough=True)
 
-
 @app.route('/')
 def index():
     host = request.host_url.rstrip('/')
@@ -81,3 +80,21 @@ def index():
     </body>
     </html>
     '''
+
+@app.route('/playlist.m3u')
+def playlist():
+    host = request.host_url.rstrip('/')
+    lines = [
+        "#EXTM3U",
+        f"#EXTINF:-1,{CHANNELS['itv']['name']}",
+        f"{host}/stream.mp3"
+    ]
+    return Response(
+        "\n".join(lines),
+        mimetype='audio/x-mpegurl',
+        headers={'Content-Disposition': 'attachment; filename="az-radio.m3u"'}
+    )
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 10000))
+    app.run(host='0.0.0.0', port=port)
