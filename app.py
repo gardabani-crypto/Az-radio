@@ -1,4 +1,3 @@
-
 import os
 import subprocess
 from flask import Flask, Response, request
@@ -80,4 +79,4 @@ def stream(channel_id="itv"):
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
-    app.run(host="0.0.0.0", port=
+    app.run(host="0.0.0.0", port=port)
