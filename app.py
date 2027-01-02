@@ -7,23 +7,23 @@ app = Flask(__name__)
 CHANNELS = {
     "itv": {
         "name": "ITV Radio 90 FM",
-        "url": "https://itv.az"
+        "url": "https://" + "stream.itv.az/rtmp:/radio/playlist.m3u8"
     },
     "asan": {
         "name": "ASAN Radio 100 FM",
-        "url": "https://asanradio.az"
+        "url": "https://" + "play.asanradio.az/"
     },
     "avto": {
         "name": "Avto FM 107.7",
-        "url": "http://5.191.241"
+        "url": "http://" + "5.191.241.101:8000/avtofm"
     },
     "media": {
         "name": "Media FM 105.5",
-        "url": "https://livetv.az"
+        "url": "https://" + "icecast.livetv.az/mediafm"
     },
     "enerji": {
         "name": "Radio Enerji 101.1 FM",
-        "url": "https://livetv.az"
+        "url": "https://" + "icecast.livetv.az/antennfm"
     }
 }
 
