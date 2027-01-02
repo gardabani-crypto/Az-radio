@@ -27,7 +27,7 @@ CHANNELS = {
     }
 }
 
-def generate_audio(stream_url, bitrate="32k"):
+def generate_audio(stream_url, bitrate="24k"):
     cmd = [
         "ffmpeg",
         "-reconnect", "1",
@@ -54,8 +54,8 @@ def generate_audio(stream_url, bitrate="32k"):
 
 @app.route('/')
 def index():
-    links = [f"<li><b>{v['name']}</b>: /stream/{k}.mp3 (или ?bitrate=24k)</li>" for k, v in CHANNELS.items()]
-    return f"<h3>Az-Radio Proxy (Low Bitrate)</h3><ul>{''.join(links)}</ul>"
+    links = [f"<li><b>{v['name']}</b>: /stream/{k}.mp3</li>" for k, v in CHANNELS.items()]
+    return f"<h3>Az-Radio Proxy (Low Bitrate 24k)</h3><ul>{''.join(links)}</ul>"
 
 @app.route('/stream')
 @app.route('/stream.mp3')
@@ -66,7 +66,7 @@ def stream(channel_id="itv"):
     if not channel:
         return "Channel not found", 404
     
-    bitrate = request.args.get("bitrate", "32k")
+    bitrate = request.args.get("bitrate", "24k")
     
     return Response(
         generate_audio(channel["url"], bitrate=bitrate),
@@ -76,6 +76,7 @@ def stream(channel_id="itv"):
             "icy-name": channel["name"]
         }
     )
+
 @app.route('/playlist.m3u')
 def playlist():
     host = request.host_url.rstrip('/').replace('http://', 'https://')
@@ -83,7 +84,8 @@ def playlist():
     for cid, ch in CHANNELS.items():
         lines.append(f"#EXTINF:-1,{ch['name']} (24k)")
         lines.append(f"{host}/stream/{cid}.mp3")
-    return Response("\n".join 
+    return Response("\n".join(lines), mimetype="audio/x-mpegurl")
+
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
